@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini-game library</title>
+<link rel="stylesheet" href="art/tokens.css">
+<style>
+  body{margin:0;font-family:system-ui,sans-serif;background:#f6f4ee;color:#1d2433;line-height:1.5}
+  main{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+  h1{margin:.2em 0}.step{font-weight:700;margin:28px 0 10px;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem;color:#5a6275}
+  .units,.mgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+  .unit{text-align:left;padding:12px 14px;border:2px solid #d6d2c4;border-radius:12px;background:#fff;font:inherit;cursor:pointer}
+  .unit b{display:block}.unit[aria-pressed=true]{border-color:#2b6cb0;background:#eaf2fb}
+  .lessons{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lessons input{padding:8px;border-radius:8px;border:1px solid #c9c4b5;font:inherit}
+  .mg{background:#fff;border-radius:14px;padding:16px;border:1px solid #e2ddd0}.mg h2{margin:0 0 4px;font-size:1.15rem}.who{color:#5a6275;font-size:.9rem}
+  .go{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:10px;background:#2b6cb0;color:#fff;text-decoration:none;font-weight:700}
+  .small{font-size:.9rem;color:#5a6275}.note{margin-top:24px;padding:12px 14px;background:#fff8e1;border-radius:12px}
+</style></head><body>
+<main>
+  <p><a href="../index.html">← All games</a></p>
+  <h1>Mini-game library</h1>
+  <p>Short games for a starter, a plenary or the last ten minutes. Every game reads the same question bank for your unit, so pick the unit once and any game works.</p>
+  <div class="step">1 · Your unit</div>
+  <div class="units" id="units"></div>
+  <div class="lessons"><label for="lessons"><b>Only some lessons?</b></label><input id="lessons" inputmode="numeric" placeholder="e.g. 1-4" aria-describedby="lhelp"><span id="lhelp" class="small">Leave it empty for the whole unit.</span></div>
+  <div class="step">2 · Pick a game</div>
+  <div class="mgrid" id="grid"></div>
+  <div class="note"><b>Teachers:</b> press <b>P</b> in any game for projector mode. Copy the link from your address bar to send students straight to the same unit and lessons.</div>
+</main>
+<script>
+(function () {
+  // Add a unit: put its bank in banks/ (copy banks/TEMPLATE.js) and add one line here.
+  var UNITS = [
+    { bank: 'demo', grade: 'Demo · Grade 9', name: 'Classification, bonding, materials and forces' }
+  ];
+  var GAMES = [
+    ['quiz-board', 'Quiz board', 'Whole class · projector', 'A points board on the projector: crews pick a lesson and a value from 100 to 500, and another crew can steal a missed question. Good as a starter.'],
+    ['memory-pairs', 'Memory pairs', 'One player or pairs', 'Turn over cards to match each key word with its meaning. Builds the unit vocabulary.'],
+    ['falling-sort', 'Falling sort', 'One player', 'Cards drop from the shelf; steer each one into the right pot before it lands. Quick sorting practice.'],
+    ['sequence-it', 'Sequence it', 'One player or pairs', 'Tap the steps of a process in order, then check. Steps in the right place lock in.']
+  ];
+  function e(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var q = new URLSearchParams(location.search), lessons = document.getElementById('lessons');
+  var bank = q.get('bank') && /^[A-Za-z0-9_-]+$/.test(q.get('bank')) ? q.get('bank') : '';
+  if (bank && !UNITS.some(function (u) { return u.bank === bank; })) UNITS.push({ bank: bank, grade: bank.replace('_', ' · '), name: 'Question bank from your link' });
+  if (q.get('lessons')) lessons.value = q.get('lessons');
+  function draw() {
+    document.getElementById('units').innerHTML = UNITS.map(function (u) {
+      return '<button class="unit" data-b="' + e(u.bank) + '" aria-pressed="' + (u.bank === bank) + '"><b>' + e(u.grade) + '</b>' + e(u.name) + '</button>';
+    }).join('');
+    [].forEach.call(document.querySelectorAll('.unit'), function (b) { b.onclick = function () { bank = b.dataset.b; draw(); }; });
+    var p = new URLSearchParams(); if (bank) p.set('bank', bank);
+    var l = lessons.value.replace(/\s/g, ''); if (/^[\d,-]+$/.test(l)) p.set('lessons', l);
+    if (q.get('mode')) p.set('mode', q.get('mode'));
+    document.getElementById('grid').innerHTML = GAMES.map(function (g) {
+      var ok = g[0] && bank;
+      return '<div class="mg' + (g[0] ? '' : ' soon') + '"><h2>' + e(g[1]) + '</h2><div class="who">' + e(g[2]) + '</div><p>' + e(g[3]) + '</p>' +
+        (g[0] ? (ok ? '<a class="go" href="' + g[0] + '/index.html?' + p + '">Play ' + e(g[1]) + '</a>' : '<span class="small">Pick your unit above first.</span>') : '<span class="go">Coming soon</span>') + '</div>';
+    }).join('');
+    if (bank) history.replaceState(null, '', '?' + p);
+  }
+  lessons.oninput = draw; draw();
+})();
+</script>
+</body></html>
