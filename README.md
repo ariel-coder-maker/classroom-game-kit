@@ -67,6 +67,10 @@ Want to build your own from nothing instead? [docs/BUILD_FROM_SCRATCH.md](docs/B
 - **Nothing is collected unless you set it up.** Out of the box, nothing leaves the student's browser.
 - **Students use a class nickname, not their name**, if you connect a form.
 
+## Stay in the loop
+
+New games and updates to this kit go out by email. [Sign up here](https://arieldahan.com/newsletter.html) and tick Learning games, or all of it.
+
 ## Licence
 
 Code: MIT ([LICENSE](LICENSE)). Docs and demo questions: CC BY 4.0 ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)): use them, change them, credit "Ariel Dahan, Classroom game kit". Third-party libraries, fonts and art keep their own licences, listed in [CREDITS.md](CREDITS.md).
