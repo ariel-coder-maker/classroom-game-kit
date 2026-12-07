@@ -9,6 +9,8 @@ Four five-minute games for a starter, a plenary or the last ten minutes, all fed
 | **Falling sort** | Steer falling cards into the right group, or true/false rounds |
 | **Sequence it** | Put the steps of a process in order. Right steps lock in |
 
+![The quiz board, with a real class's questions](clips/quiz_board.gif)
+
 **It comes empty.** `banks/starter.js` is full of placeholders ("Word 1", "Question 1") so every game runs. You add your unit.
 
 ## Start here
