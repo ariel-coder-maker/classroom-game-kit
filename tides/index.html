@@ -25,11 +25,11 @@
 <script src="maps/colonv.js"></script>
 <script src="maps/colonh.js"></script>
 <script src="courses/_shared.js"></script>
-<!-- the course: ?course=demo (the default) loads courses/demo.js -->
+<!-- the course: ?course=starter (the default) loads courses/starter.js -->
 <script>
   (function () {
-    var c = new URLSearchParams(location.search).get('course') || 'demo';
-    if (!/^[A-Za-z0-9_-]+$/.test(c)) c = 'demo';
+    var c = new URLSearchParams(location.search).get('course') || 'starter';
+    if (!/^[A-Za-z0-9_-]+$/.test(c)) c = 'starter';
     document.write('<script src="courses/' + c + '.js"><\/script>');
   })();
 </script>

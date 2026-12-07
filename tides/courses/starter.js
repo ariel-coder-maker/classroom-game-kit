@@ -1,9 +1,9 @@
 /* Tides of Inquiry voyage · Grade 7 Science · Term 1: Your unit title here
    The Practice Chain. Made by tools/new_island.js from courses/catalogue.js.
-   The full list of island parts (people, stops, missions, rooms, dungeons, gates) is at the top of courses/demo.js.
-   Open with index.html?course=my_unit&quick=1&unlock=all to test. Check with: node tools/check_course.js my_unit */
+   The full list of island parts (people, stops, missions, rooms, dungeons, gates) is in courses/ISLAND_PARTS.md.
+   Open with index.html?course=starter&quick=1&unlock=all to test. Check with: node tools/check_course.js starter */
 window.VOYAGE = {
-  id: 'my-unit',
+  id: 'starter',
   course: 'Grade 7 Science',
   world: 'The Practice Chain · Your unit title here',
   hearts: 3,

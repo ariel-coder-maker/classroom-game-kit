@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* Turns a plain content file into the file the game reads.
-     node build.js demo        reads content/demo.js, writes data/demo.js
+     node build.js starter     reads content/starter.js, writes data/starter.js
      node build.js --all       every file in content/
-   Write your rooms in content/<name>.js in plain words (see content/demo.js). This script scrambles the
+   Write your rooms in content/<name>.js in plain words (see content/starter.js). This script scrambles the
    door words and answers so a student can't just read them in the page source. It is not security:
    anyone who knows JavaScript can unscramble them. It only stops casual peeking.
    Then open play.html?grade=<name>. */
@@ -30,7 +30,7 @@ function build(name) {
   const D = Object.assign({}, C);
   D.rooms = C.rooms.map((r, i) => {
     const where = 'room ' + (i + 1) + ' (' + r.name + ')';
-    // One letter per question: four questions, four-letter word (the last room in the demo has three).
+    // One letter per question: four questions, four-letter word (the last room has three).
     if (!/^[A-Z]+$/.test(r.word || '') || r.word.length !== r.qs.length) throw new Error(where + ': word must be capital letters, one per question (' + r.qs.length + ')');
     const o = Object.assign({}, r); o.w = enc(rev(r.word)); delete o.word;
     o.qs = r.qs.map((q, j) => scrambleQ(q, where + ', question ' + (j + 1)));
@@ -43,7 +43,7 @@ function build(name) {
 }
 
 const arg = process.argv[2];
-if (!arg) { console.log('usage: node build.js demo | --all'); process.exit(2); }
+if (!arg) { console.log('usage: node build.js starter | --all'); process.exit(2); }
 const names = arg === '--all' ? fs.readdirSync(path.join(__dirname, 'content')).filter((f) => f.endsWith('.js')).map((f) => f.slice(0, -3)) : [arg];
 let bad = 0;
 names.forEach((n) => { try { build(n); } catch (e) { bad++; console.log('✗ ' + n + ': ' + e.message); } });

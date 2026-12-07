@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /* Adds a ready-to-fill island to a unit's course file, using the plan in courses/catalogue.js.
-     node tools/new_island.js my_unit L01             adds Starter Island to courses/my_unit.js (makes the file if needed)
-     node tools/new_island.js my_unit L01 --map cove  same, on another template
+     node tools/new_island.js starter L01             adds Starter Island to courses/starter.js (makes the file if needed)
+     node tools/new_island.js starter L01 --map cove  same, on another template
    Everything is placed on walkable tiles already, so the island loads and can be walked straight away.
    What's left is the content: the reading, the questions, the stops. Each spot to fill says TODO.
-   Then run: node tools/check_course.js my_unit */
+   Then run: node tools/check_course.js starter */
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const { grid } = require('./check_course.js');
@@ -12,7 +12,7 @@ global.window = {}; const CAT = require(path.join(ROOT, 'courses', 'catalogue.js
 
 const [key, id] = process.argv.slice(2);
 const mapArg = (process.argv.indexOf('--map') > 0) ? process.argv[process.argv.indexOf('--map') + 1] : null;
-if (!key || !id) { console.log('usage: node tools/new_island.js my_unit L01 [--map harbour|atoll|reef|cove]'); process.exit(2); }
+if (!key || !id) { console.log('usage: node tools/new_island.js starter L01 [--map harbour|atoll|reef|cove]'); process.exit(2); }
 const unit = CAT.units.find((u) => u.key === key);
 if (!unit) { console.log('No unit ' + key + ' in courses/catalogue.js'); process.exit(1); }
 const plan = unit.islands.find((i) => i.id === id);
@@ -82,7 +82,7 @@ if (fs.existsSync(file)) {
 } else {
   src = `/* Tides of Inquiry voyage · ${unit.course || 'Science'} · Term ${unit.term}: ${unit.unit}
    ${unit.chain}. Made by tools/new_island.js from courses/catalogue.js.
-   The full list of island parts (people, stops, missions, rooms, dungeons, gates) is at the top of courses/demo.js.
+   The full list of island parts (people, stops, missions, rooms, dungeons, gates) is in courses/ISLAND_PARTS.md.
    Open with index.html?course=${key}&quick=1&unlock=all to test. Check with: node tools/check_course.js ${key} */
 window.VOYAGE = {
   id: '${key.toLowerCase().replace('_', '-')}',

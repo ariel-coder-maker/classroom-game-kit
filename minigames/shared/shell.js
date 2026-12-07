@@ -1,5 +1,5 @@
 /* Mini-game shell: everything the games share, so each game is only its own gameplay.
-   - loads a unit's bank from ../banks/<name>.js  (?bank=demo)
+   - loads a unit's bank from ../banks/<name>.js  (?bank=starter)
    - filters items by lesson                       (?lessons=1-6  or  ?lessons=2,5,7)
    - night / projector mode                        (?mode=projector, or press P)
    - calm mode for reduced motion                  (?calm=1, or the device setting)
@@ -16,8 +16,8 @@
 
     /* Called from a <script> in index.html, before game.js. Writes the bank's <script> tag. */
     loadBank: function (fallback) {
-      var b = params.get('bank') || fallback || 'demo';
-      if (!BANK_RE.test(b)) b = fallback || 'demo';
+      var b = params.get('bank') || fallback || 'starter';
+      if (!BANK_RE.test(b)) b = fallback || 'starter';
       Shell.bankName = b;
       document.write('<script src="../banks/' + b + '.js"><\/script>');
     },

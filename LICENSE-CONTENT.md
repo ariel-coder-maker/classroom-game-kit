@@ -1,7 +1,6 @@
-# Licence for the docs and demo content
+# Licence for the guides and starter content
 
-The documentation in `docs/`, the READMEs, and the demo questions, readings and story text in
-`tides/courses/demo.js`, `escape-room/content/demo.js` and `minigames/banks/demo.js` are licensed under
+The guides, READMEs, starter text and story text, and the escape room pictures, are licensed under
 **Creative Commons Attribution 4.0 International (CC BY 4.0)**: https://creativecommons.org/licenses/by/4.0/
 
 You can copy, change and share them, including in paid work, as long as you credit

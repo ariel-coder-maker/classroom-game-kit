@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="art/tokens.css">
 <script>
   (function () {
-    var c = new URLSearchParams(location.search).get('course') || 'demo';
-    if (!/^[A-Za-z0-9_-]+$/.test(c)) c = 'demo';
+    var c = new URLSearchParams(location.search).get('course') || 'starter';
+    if (!/^[A-Za-z0-9_-]+$/.test(c)) c = 'starter';
     document.write('<script src="courses/' + c + '.js"><\/script>');
   })();
 </script>

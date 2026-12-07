@@ -12,13 +12,13 @@ There are three games, and each one is a folder you can use on its own.
 | **Outbreak Lab Escape** | A team escape room. Six sealed rooms, a countdown, and the answers spell each door code | About 40 min | [`escape-room/`](escape-room/) |
 | **Mini-games** | Quiz board, memory pairs, falling sort, sequence it. All four read one question bank | 5–10 min | [`minigames/`](minigames/) |
 
-Open [`index.html`](index.html) to try all three with the demo content.
+Open [`index.html`](index.html) to try all three.
 
 | A battle in Tides | The escape room's first room |
 |---|---|
 | ![Tides of Inquiry battle](docs/clips/tides_battle.gif) | ![Outbreak Lab Escape, room 1](docs/clips/escape_room.gif) |
 
-More in [`docs/clips/`](docs/clips/): the unskippable reading and meeting Fizz, as GIF and MP4.
+These clips show the games filled with a real class's questions. More in [`docs/clips/`](docs/clips/), as GIF and MP4.
 
 ## What's in them
 
@@ -52,11 +52,20 @@ More in [`docs/clips/`](docs/clips/): the unskippable reading and meeting Fizz, 
 
 ## Make it yours
 
+Every game comes empty: art, sound, timers and rules are in; the questions are placeholders. Each folder has its own guides:
+
+| | Add your questions | Change the art | Put it online |
+|---|---|---|---|
+| Tides of Inquiry | [tides/ADD_QUESTIONS.md](tides/ADD_QUESTIONS.md) | [tides/CHANGE_THE_ART.md](tides/CHANGE_THE_ART.md) | [tides/HOST_IT.md](tides/HOST_IT.md) |
+| Outbreak Lab Escape | [escape-room/ADD_QUESTIONS.md](escape-room/ADD_QUESTIONS.md) | [escape-room/CHANGE_THE_ART.md](escape-room/CHANGE_THE_ART.md) | [escape-room/HOST_IT.md](escape-room/HOST_IT.md) |
+| Mini-games | [minigames/ADD_QUESTIONS.md](minigames/ADD_QUESTIONS.md) | [minigames/CHANGE_THE_ART.md](minigames/CHANGE_THE_ART.md) | [minigames/HOST_IT.md](minigames/HOST_IT.md) |
+
+Each guide has a prompt to paste into Claude, ChatGPT or Gemini along with your worksheet. Every folder also works on its own: copy just the one you want.
+
 1. **Download.** Green "Code" button, then "Download ZIP". Unzip it.
-2. **Play the demo.** Double-click `index.html`. Everything runs from the folder.
-3. **Swap in your questions.** [docs/ADD_YOUR_QUESTIONS.md](docs/ADD_YOUR_QUESTIONS.md) has a prompt for each game you can paste into Claude, ChatGPT or Gemini along with your worksheet.
-4. **Put it online.** [docs/HOST_IT.md](docs/HOST_IT.md) walks through GitHub Pages. Free, about ten minutes.
-5. **Collect answers (optional).** [docs/COLLECT_ANSWERS.md](docs/COLLECT_ANSWERS.md) connects Tides to a Google Form you own.
+2. **Open it.** Double-click `index.html`. Everything runs from the folder, offline.
+3. **Fill it.** Follow the game's ADD_QUESTIONS.md.
+4. **Share it.** Follow HOST_IT.md for a free link on GitHub Pages.
 
 Want to build your own from nothing instead? [docs/BUILD_FROM_SCRATCH.md](docs/BUILD_FROM_SCRATCH.md) is how these were made, in order, with the prompts.
 
@@ -69,4 +78,4 @@ Want to build your own from nothing instead? [docs/BUILD_FROM_SCRATCH.md](docs/B
 
 ## Licence
 
-Code: MIT ([LICENSE](LICENSE)). Docs and demo questions: CC BY 4.0 ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)): use them, change them, credit "Ariel Dahan, Classroom game kit". Third-party libraries, fonts and art keep their own licences, listed in [CREDITS.md](CREDITS.md).
+Code: MIT ([LICENSE](LICENSE)). Guides, starter text and the escape room pictures: CC BY 4.0 ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)): use them, change them, credit "Ariel Dahan, Classroom game kit". Third-party libraries, fonts and art keep their own licences, listed in each folder's CREDITS.md.

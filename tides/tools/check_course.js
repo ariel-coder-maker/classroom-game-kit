@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Checks a course file before any student sees it. Run from the voyage folder:
-     node tools/check_course.js demo             one course
+     node tools/check_course.js starter          one course
      node tools/check_course.js --all            every course file in courses/
    It loads the real map templates and art keys, so "walkable" means exactly what the game thinks it means.
    Errors stop an island working; warnings are things a teacher would want to know. Exit code 1 if any error. */
@@ -107,7 +107,7 @@ function checkCourse(key) {
 
 if (require.main === module) {
   const arg = process.argv[2];
-  if (!arg) { console.log('usage: node tools/check_course.js demo | --all'); process.exit(2); }
+  if (!arg) { console.log('usage: node tools/check_course.js starter | --all'); process.exit(2); }
   const keys = arg === '--all' ? fs.readdirSync(path.join(ROOT, 'courses')).filter((f) => /^(?!_|catalogue)[A-Za-z0-9_-]+\.js$/.test(f)).map((f) => f.slice(0, -3)) : [arg];
   let bad = 0;
   keys.forEach((k) => {

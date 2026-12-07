@@ -18,7 +18,7 @@ window.VOYAGE_CATALOGUE = {
     5: { name: 'The Open Ocean',   look: 'far-off isles, observatories, big skies' }
   },
   units: [
-    { key: 'my_unit', grade: 2, term: 1, course: 'Grade 7 Science', chain: 'The Practice Chain', chapters: '1',
+    { key: 'starter', grade: 2, term: 1, course: 'Grade 7 Science', chain: 'The Practice Chain', chapters: '1',
       unit: 'Your unit title here',
       islands: [
         { id: 'L01', lessons: '1–2', name: 'Starter Island', map: 'harbour', theme: 'sea',    idea: 'Replace with what students should learn on this island' },

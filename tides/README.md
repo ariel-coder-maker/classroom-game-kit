@@ -1,20 +1,29 @@
 # Tides of Inquiry
 
-An island-hopping adventure built on Phaser 4 and Grid Engine. One island is one lesson. Open `index.html` in a
-browser and the demo course loads; no internet needed once the files are on your computer.
+An island-hopping adventure for one student per laptop or phone. One island is one lesson: a reading students can't skip, monsters that quiz them on it, logbook stones for written answers, missions, a dungeon and a boss. Built on Phaser 4 and Grid Engine; runs from this folder, no install, no login, no internet once it's downloaded.
+
+**It comes empty.** `courses/starter.js` has two islands with every bit of text marked TODO. Art is all in. You add the questions.
+
+![A battle, on an island filled with a real class's questions](clips/tides_battle.gif)
+
+## Start here
+
+1. Double-click `index.html` to walk around the empty starter island.
+2. [ADD_QUESTIONS.md](ADD_QUESTIONS.md): fill an island with your lesson, with an AI prompt to copy.
+3. [CHANGE_THE_ART.md](CHANGE_THE_ART.md): themes, character colours, your own crew faces, tile sets, new maps.
+4. [HOST_IT.md](HOST_IT.md): put it online free so students get a link.
+5. [COLLECT_ANSWERS.md](COLLECT_ANSWERS.md) (optional): answers straight into a Google Form you own.
 
 ## Links a teacher uses
 
 | Link | What it does |
 |---|---|
-| `index.html` | The sea chart for the demo course. Islands unlock in order |
-| `index.html?course=my_unit` | Your own course file, `courses/my_unit.js` |
-| `index.html?island=L03` | Straight to one island, even if earlier ones aren't cleared. Use this for a lesson |
+| `index.html` | The sea chart for the starter course. Islands unlock in order |
+| `index.html?course=grade7_forces` | Another course file, `courses/grade7_forces.js` |
+| `index.html?island=L03` | Straight to one island. Use this for a lesson |
 | `…&code=off` | Skips the teacher-code gates. Use this for homework |
 | `…&quick=1&unlock=all` | Testing: timers wait 3 seconds, every island open |
-| `teacher.html?course=demo` | Paste the class's result codes: stars, typed answers, feedback, CSV. Also makes new gate codes |
-
-The demo's dungeon gates open with the code **OPEN**.
+| `teacher.html?course=starter` | Paste the class's result codes: stars, typed answers, feedback, CSV. Also makes gate codes |
 
 ## How it plays
 
@@ -52,10 +61,8 @@ The demo's dungeon gates open with the code **OPEN**.
   `courses/_shared.js`, which is empty until you add yours (docs/COLLECT_ANSWERS.md). The reading asks for the student's **class nickname** before it can be closed, so every row is credited.
 - **Houses:** walk into houses through their door (`rooms` in the course). Rooms can lead to other rooms by stairs (a door with
   `enter: 'otherRoom'`), and to the dungeon (`enter: true`); you arrive next to the door that leads back.
-  In the demo, Rust Harbour has Old Saw's workshop and
-  Mira's cottage; Forge Island has Tavi's forge, where the forge station is.
 - **Monsters:** fog wisps, rust mites, zinc crabs and mine bats. Each drops sea glass; some carry an element you need (`drops`).
-- **Fizz:** a friendly spark creature waits on Rust Harbour. Say hi and it follows you to every island.
+- **Fizz:** a friendly spark creature (`pal`). Pass its question and it follows you to every island.
 - **Teacher-code gate:** the dungeon entrance stays locked until the teacher gives the class the code.
 - **Dungeon:** an indoor map of three rooms. Lock doors open with something in the backpack. The boss waits in the last room.
 - **Boss:** appears when the reading, every mission and stop, and all the fog (outside and in) are done.
@@ -67,16 +74,16 @@ The demo's dungeon gates open with the code **OPEN**.
 
 | File | What it is | Edit it? |
 |---|---|---|
-| `courses/demo.js` | The demo: five islands on corrosion, bonding and forces for Grade 9. Every island part is listed at the top | Read it, copy from it |
-| `courses/my_unit.js` | A blank two-island course made by `tools/new_island.js`. Every spot to fill says TODO | **Yes.** This is where your questions go |
+| `courses/starter.js` | A blank two-island course. Every spot to fill says TODO | **Yes.** This is where your questions go |
+| `courses/ISLAND_PARTS.md` | Every part an island can have | Read it |
 | `courses/catalogue.js` | Your units and the islands you plan for each | Yes |
 | `courses/_shared.js` | Where answers get sent (off by default) | Only to add a Google Form |
 | `maps/*.js` | Island templates drawn as rows of letters (key in `harbour.js`) | Copy one to make a new template |
 | `art.js` | Tiles, sprites, stations and doors drawn in code | Only to change the look |
 | `world.js` | The engine | No |
 | `teacher.html` | Reads result codes | No |
-| `tools/check_course.js` | `node tools/check_course.js my_unit` finds mistakes before students do | Run it |
-| `tools/new_island.js` | `node tools/new_island.js my_unit L05` adds a ready-to-fill island from the catalogue | Run it |
+| `tools/check_course.js` | `node tools/check_course.js starter` finds mistakes before students do | Run it |
+| `tools/new_island.js` | `node tools/new_island.js starter L05` adds a ready-to-fill island from the catalogue | Run it |
 
 Positions are `[column, row]` on the map, counting from 0 at the top left. Put things on walkable tiles; the checker
 tells you when you haven't.

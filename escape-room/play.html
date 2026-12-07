@@ -91,7 +91,7 @@
 <script src="engine.js"></script>
 <script>
   (function () {
-        var g = new URLSearchParams(location.search).get('grade') || 'demo';   // loads data/<grade>.js, made by build.js
+        var g = new URLSearchParams(location.search).get('grade') || 'starter';   // loads data/<grade>.js, made by build.js
     if (!/^[A-Za-z0-9_-]+$/.test(g)) { location.href = 'index.html'; return; }
     var s = document.createElement('script');
     s.src = 'data/' + g + '.js';
