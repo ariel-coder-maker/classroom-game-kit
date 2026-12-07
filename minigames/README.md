@@ -21,3 +21,7 @@ Four five-minute games for a starter, a plenary or the last ten minutes, all fed
 4. [HOST_IT.md](HOST_IT.md): put it online free.
 
 Add `?lessons=1-4` to any game's link to use only those lessons. Press P for projector mode. Every item kind is explained in [QUESTION_BANK.md](QUESTION_BANK.md).
+
+## Stay in the loop
+
+New games and updates to this kit go out by email. [Sign up here](https://arieldahan.com/newsletter.html) and tick Learning games, or all of it.
