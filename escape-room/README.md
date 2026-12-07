@@ -30,3 +30,7 @@ A team escape room for end-of-term review. Teams of up to six crowd around one l
 | `assets/rooms/` | The seven room pictures | Swap them if you like |
 | `index.html` | The class list | Add a row per class |
 | `engine.js`, `music.js`, `play.html`, `recap.html`, `style.css` | The game | Settings at the top of `engine.js` |
+
+## Stay in the loop
+
+New games and updates to this kit go out by email. [Sign up here](https://arieldahan.com/newsletter.html) and tick Learning games, or all of it.
